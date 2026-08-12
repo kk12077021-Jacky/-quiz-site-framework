@@ -1,0 +1,3 @@
+import { siteConfig } from '../data/siteConfig'
+interface Props { hasProgress: boolean; onStart: () => void; onContinue: () => void; onReset: () => void }
+export function HomePage({ hasProgress, onStart, onContinue, onReset }: Props) { return <main className="home"><p className="eyebrow">职场人格趣味测试</p><h1>{siteConfig.title}</h1><p>{siteConfig.introduction}</p><div className="meta"><span>共 20 题</span><span>{siteConfig.estimatedTime}</span></div><button className="primary" onClick={onStart}>开始测试</button>{hasProgress && <><button className="secondary" onClick={onContinue}>继续上次测试</button><button className="text-button" onClick={onReset}>重新开始</button></>}<p className="disclaimer">本测试仅供娱乐与流程验证，不构成任何建议或结论。</p></main> }

@@ -1,0 +1,6 @@
+import { abilityQuestions, intentionQuestions } from '../data/baseQuestions'
+import type { Answers, BranchDecision, Quadrant } from '../types/quiz'
+export const calculateSectionScore = (questions: typeof intentionQuestions, answers: Answers) => questions.reduce((total, question) => total + (question.options.find((option) => option.id === answers[question.id])?.score ?? 0), 0)
+export function getQuadrant(intentionScore: number, abilityScore: number): Quadrant { if (intentionScore >= 13 && abilityScore >= 13) return 'high-high'; if (intentionScore >= 13) return 'high-low'; if (abilityScore >= 13) return 'low-high'; return 'low-low' }
+export function selectBranch(baseAnswers: Answers): BranchDecision { if ([...intentionQuestions, ...abilityQuestions].some((question) => !baseAnswers[question.id])) throw new Error('主轴题尚未完成，无法确定象限。'); const intentionScore = calculateSectionScore(intentionQuestions, baseAnswers); const abilityScore = calculateSectionScore(abilityQuestions, baseAnswers); return { branchId: getQuadrant(intentionScore, abilityScore), reasonCode: 'quadrant-score', debugScores: { intentionScore, abilityScore } } }
+export const isBranchId = (value: unknown): value is Quadrant => ['high-high', 'high-low', 'low-high', 'low-low'].includes(value as string)
